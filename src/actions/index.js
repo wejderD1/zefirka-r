@@ -1,13 +1,9 @@
-export const categoriesChanged = (categoryName) => {
-  return {
-      type: 'CATEGORIES_CHANGED',
-      payload: categoryName
-  }
-}
+export const categoriesChanged = (category) => ({
+  type: "CATEGORIES_CHANGED",
+  payload: category,
+});
 
-export const userFetchCounter = (data) => {
-  return {
-    type: "FETCH_COUNTER",
-    payload: data
-  }
-}
+export const subcategoryChanged = (subcategory) => ({
+  type: "SUBCATEGORY_CHANGED",
+  payload: subcategory,
+});

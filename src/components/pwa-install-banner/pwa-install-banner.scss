@@ -1,0 +1,184 @@
+.pwa-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 180;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  animation: pwaSlideUp 0.45s var(--ease-luxury);
+
+  &__card {
+    position: relative;
+    pointer-events: auto;
+    width: 100%;
+    max-width: 440px;
+    background: var(--bg-espresso);
+    color: var(--ink-on-dark);
+    border: 1px solid rgba(216, 190, 143, 0.42);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-elevated);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--ink-on-dark-muted);
+    font-size: 1.25rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 26px;
+  }
+
+  &__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--bg-ivory);
+    border: 1.5px solid var(--gold);
+    padding: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__badge {
+    font-size: 0.64rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  &__title {
+    font-size: 1.38rem;
+    color: var(--ink-on-dark);
+    line-height: 1.15;
+  }
+
+  &__sub {
+    font-size: 0.8rem;
+    color: var(--ink-on-dark-muted);
+    line-height: 1.45;
+  }
+
+  &__ios-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+  }
+
+  &__step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--ink-on-dark);
+  }
+
+  &__step-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(216, 190, 143, 0.18);
+    color: var(--gold-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  &__manual {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    p {
+      font-size: 0.82rem;
+      color: var(--ink-on-dark-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  &__btn {
+    flex: 1;
+    padding: 11px 20px;
+    font-size: 0.72rem;
+  }
+
+  &__later {
+    background: none;
+    border: none;
+    color: var(--ink-on-dark-muted);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 10px;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+}
+
+@keyframes pwaSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

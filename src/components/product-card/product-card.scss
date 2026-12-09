@@ -1,57 +1,231 @@
-@import "../../assets/style/color-palette.scss";
+.p-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--ease-luxury),
+    box-shadow 0.4s var(--ease-luxury),
+    border-color 0.3s ease;
 
-.card {
-  &-container {
-    height: 90%;
-    border-radius: 5px;
-    box-shadow: 2px 2px 16px $contrast-color;
-    padding: 25px;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-card);
+    border-color: var(--border-gold);
 
-    color: $contrast-color;
-    background-color: #fff;
-    cursor: pointer;
-    transition: all linear 0.5s;
-  }
-  &-container:hover {
-    background-color: rgba(5, 33, 26, 0.141);
-  }
-  &-wrapper {
-    display: grid;
-    gap: 10px;
-    justify-items: start;
-  }
-  &-img {
-    width: 100%;
-    height: 280px;
-    border-radius: 5px;
-  }
-  &-title {
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 20px;
-    font-weight: 500;
-    color: $main-color;
-    padding: 10px 0;
-    text-wrap: wrap;
-  }
-  &-price {
-    color: $text-color;
-  }
-  &-description {
-  }
-  &-link {
-    text-decoration: none;
-  }
-}
-
-/* MEDIA */
-@media only screen and (max-width: 1366px) {
-  .card {
-    &-img {
-      width: 100%;
+    .p-card__media img {
+      transform: scale(1.06);
     }
-    &-title {
-      font-size: 20px;
+
+    .p-card__quick-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  &__media {
+    position: relative;
+    aspect-ratio: 4 / 4.4;
+    overflow: hidden;
+    background: var(--bg-alabaster);
+  }
+
+  &__media-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-luxury);
+    }
+  }
+
+  &__photo-count {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(31, 24, 21, 0.76);
+    backdrop-filter: blur(6px);
+    color: var(--ink-on-dark);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__quick-btn {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    padding: 11px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(8px);
+    color: var(--ink-primary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.32s var(--ease-luxury);
+
+    &:hover {
+      background: var(--bg-espresso);
+      border-color: var(--bg-espresso);
+      color: var(--ink-on-dark);
+    }
+
+    @media (hover: none) {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Refined editorial tasting card for items awaiting photography */
+  &__tasting-cover {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 28px 24px;
+    background: radial-gradient(
+        circle at 85% 15%,
+        rgba(182, 141, 76, 0.14),
+        transparent 52%
+      ),
+      linear-gradient(155deg, #faf7f2 0%, #efe6d8 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(182, 141, 76, 0.28);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+  }
+
+  &__watermark {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    opacity: 0.42;
+    margin-bottom: 4px;
+    transition: transform 0.5s var(--ease-luxury), opacity 0.3s ease;
+  }
+
+  &:hover &__watermark {
+    opacity: 0.65;
+    transform: scale(1.06);
+  }
+
+  &__tasting-cat {
+    font-size: 0.64rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+  }
+
+  &__tasting-title {
+    font-size: 1.55rem;
+    color: var(--ink-primary);
+    line-height: 1.2;
+    max-width: 90%;
+  }
+
+  &__tasting-sub {
+    font-size: 0.72rem;
+    color: var(--ink-secondary);
+    font-style: italic;
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+  }
+
+  &__body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  &__badge {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    background: var(--gold-tint);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+  }
+
+  &__price {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    white-space: nowrap;
+  }
+
+  &__title-link {
+    &:hover .p-card__title {
+      color: var(--gold-dark);
+    }
+  }
+
+  &__title {
+    font-size: 1.42rem;
+    transition: color 0.25s ease;
+  }
+
+  &__desc {
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  &__footer {
+    padding-top: 10px;
+    border-top: 1px solid var(--border-hairline);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__more {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.25s ease, gap 0.25s ease;
+
+    &:hover {
+      color: var(--gold-dark);
+      gap: 10px;
     }
   }
 }

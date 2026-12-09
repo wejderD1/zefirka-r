@@ -1,123 +1,170 @@
 import { useState } from "react";
-import "./contacts-view.scss";
-import { Link } from "react-router-dom/cjs/react-router-dom";
-
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 
 import { useHttp } from "../../services/http.hooks";
+import { API_URL } from "../../config/api";
+import { useLanguage } from "../../context/LanguageContext";
+import SeoHead from "../../components/seo-head/seo-head";
 import SocialLinks from "../../components/social-links/social-links";
+import "./contacts-view.scss";
 
 const ContactsView = () => {
+  const { t } = useLanguage();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const { request } = useHttp();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
-    request(
-      "http://localhost:5000/send-email",
-      "POST",
-      JSON.stringify({ name, email, phone, message })
-    )
-      .then(() => {
-        toast.success("Twój mail jest wysłany :)");
-
-        setName("");
-        setEmail("");
-        setPhone("");
-        setMessage("");
-      })
-      .catch((error) => toast.error(`Error: ${error}`));
+    setSubmitting(true);
+    try {
+      const res = await request(
+        `${API_URL}/send-email`,
+        "POST",
+        JSON.stringify({ name, email, phone, message })
+      );
+      toast.success(res.message || t.contact.successToast);
+      setName("");
+      setEmail("");
+      setPhone("");
+      setMessage("");
+    } catch (error) {
+      toast.error(error.message || t.contact.errorToast);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div className="contacts-page page">
-      <ToastContainer
-        position="top-center"
-        autoClose={3000}
-        hideProgressBar={true}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
+    <div className="contacts-editorial">
+      <SeoHead
+        title={t.seo.contact.title}
+        description={t.seo.contact.description}
+        keywords={t.seo.contact.keywords}
       />
-      <div className="contacts__header">
-        <h1 className="main-title">Kontaktój z nami</h1>
-      </div>
-      <div className="container">
-        <div className="contacts__inner">
-          <h1 className="main-text contacts__info">
-            Stworzymy Razem Wyjątkowy Smak: Znajdź Naszą Ścieżkę Kontaktu
+
+      <section className="contacts-editorial__hero">
+        <div className="container">
+          <span className="eyebrow">{t.contact.eyebrow}</span>
+          <h1 className="serif-title contacts-editorial__title">
+            {t.contact.title}
           </h1>
-          <div className="contacts__block">
-            <h2 className="main-text contacts__item">+48-517-563-983</h2>
-            <h2 className="main-text contacts__item">
-              zefirka.wiolet@gmail.com
+          <p className="contacts-editorial__subtitle">{t.contact.subtitle}</p>
+        </div>
+      </section>
+
+      <section className="contacts-editorial__body">
+        <div className="container contacts-editorial__grid">
+          <aside className="contacts-card">
+            <span className="eyebrow">{t.contact.cardEyebrow}</span>
+            <h2 className="serif-title contacts-card__heading">
+              {t.contact.cardHeading}
             </h2>
-            <h1 className="main-text contacts__item">
-              97-500, Radomsko, Polska
-            </h1>
-          </div>
-          <div className="social-container pb-40">
-            <SocialLinks />
-          </div>
 
-          <h1 className="subtitle subtitle_bottom-line">Masz pytanie</h1>
+            <div className="contacts-card__items">
+              <div className="contacts-card__row">
+                <span className="contacts-card__label">
+                  {t.contact.phoneLabel}
+                </span>
+                <a href="tel:+48517563983" className="contacts-card__value">
+                  +48 517 563 983
+                </a>
+              </div>
+              <div className="contacts-card__row">
+                <span className="contacts-card__label">
+                  {t.contact.emailLabel}
+                </span>
+                <a
+                  href="mailto:zefirka.wiolet@gmail.com"
+                  className="contacts-card__value"
+                >
+                  zefirka.wiolet@gmail.com
+                </a>
+              </div>
+              <div className="contacts-card__row">
+                <span className="contacts-card__label">
+                  {t.contact.locationLabel}
+                </span>
+                <span className="contacts-card__value">
+                  {t.contact.locationValue}
+                </span>
+              </div>
+            </div>
 
-          <form className="email_block" onSubmit={handleSubmit}>
-            <div className="email_wrap-item">
+            <div className="contacts-card__social">
+              <span className="contacts-card__label">
+                {t.contact.socialLabel}
+              </span>
+              <SocialLinks variant="light" />
+            </div>
+          </aside>
+
+          <form className="contacts-form" onSubmit={handleSubmit}>
+            <h2 className="serif-title contacts-form__heading">
+              {t.contact.formHeading}
+            </h2>
+            <p className="contacts-form__hint">{t.contact.formHint}</p>
+
+            <div className="contacts-form__row">
+              <label className="contacts-form__field">
+                <span>{t.contact.nameLabel}</span>
+                <input
+                  type="text"
+                  placeholder={t.contact.namePlaceholder}
+                  value={name}
+                  required
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </label>
+
+              <label className="contacts-form__field">
+                <span>{t.contact.emailFieldLabel}</span>
+                <input
+                  type="email"
+                  placeholder={t.contact.emailPlaceholder}
+                  value={email}
+                  required
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </label>
+            </div>
+
+            <label className="contacts-form__field">
+              <span>{t.contact.phoneFieldLabel}</span>
               <input
-                id="name"
-                className="main-input"
-                type="text"
-                placeholder="imię"
-                value={name}
-                required
-                onChange={(e) => setName(e.target.value)}
-              />
-              <input
-                id="email"
-                className="main-input"
-                type="email"
-                placeholder="email"
-                value={email}
-                required
-                onChange={(e) => setEmail(e.target.value)}
-              />
-              <input
-                id="telefon"
-                className="main-input"
                 type="tel"
-                pattern="[0-9]{3}-[0-9]{3}-[0-9]{3}"
-                required
-                placeholder="tel: 000-000-000"
+                placeholder={t.contact.phonePlaceholder}
                 value={phone}
+                required
                 onChange={(e) => setPhone(e.target.value)}
               />
-              <button className="btn btn__contacts" type="submit">
-                wysłać
-              </button>
-            </div>
-            <textarea
-              name="message"
-              id="message"
-              rows="40"
-              className="main-input comments"
-              placeholder="treść zapytania"
-              value={message}
-              required
-              onChange={(e) => setMessage(e.target.value)}
-            />
+            </label>
+
+            <label className="contacts-form__field">
+              <span>{t.contact.messageLabel}</span>
+              <textarea
+                rows="6"
+                placeholder={t.contact.messagePlaceholder}
+                value={message}
+                required
+                onChange={(e) => setMessage(e.target.value)}
+              />
+            </label>
+
+            <button
+              type="submit"
+              className="btn-luxury"
+              disabled={submitting}
+            >
+              {submitting ? t.contact.sending : t.contact.send}
+            </button>
           </form>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

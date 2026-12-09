@@ -1,30 +1,25 @@
+import { CATEGORIES_CONFIG } from "../config/api";
+
 const initialState = {
-  category: {
-    categoryList: [
-      "desery musowe",
-      "torty musowe",
-      "miodowniki",
-      "napoleony",
-      "torty biszkoptowe",
-      "torty Opera",
-      "ciastka Kartofel",
-      "ciastka na patyku",
-      "batoniki twarogowe",
-      "moti",
-      "moti alkogolowe",
-      "moti lodowe"
-    ],
-    activeCategory: "desery musowe",
-  },
+  categories: CATEGORIES_CONFIG,
+  categoryList: CATEGORIES_CONFIG.map((c) => c.name),
+  activeCategory: "Wszystkie",
+  activeSubcategory: "Wszystkie",
 };
 
-
-const categoryReducer = (state = initialState.category, action) => {
+const categoryReducer = (state = initialState, action) => {
   switch (action.type) {
     case "CATEGORIES_CHANGED":
       return {
         ...state,
         activeCategory: action.payload,
+        activeSubcategory: "Wszystkie",
+      };
+
+    case "SUBCATEGORY_CHANGED":
+      return {
+        ...state,
+        activeSubcategory: action.payload,
       };
 
     default:
